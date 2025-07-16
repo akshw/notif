@@ -1,12 +1,10 @@
 import { SendEmailCommand } from "@aws-sdk/client-ses";
 import { sesClient } from "./sesClient.js";
-// Initialize SES client
 
-// Email parameters
 const params = {
-  Source: "noreply@offerbeez.in", // Must match your verified domain
+  Source: "noreply@offerbeez.in",
   Destination: {
-    ToAddresses: ["noreply@offerbeez.in"], // In sandbox mode, must be verified
+    ToAddresses: ["noreply@offerbeez.in"],
   },
   Message: {
     Subject: {
@@ -23,7 +21,6 @@ const params = {
   },
 };
 
-// Function to send email
 const sendEmail = async () => {
   try {
     const command = new SendEmailCommand(params);
@@ -34,5 +31,4 @@ const sendEmail = async () => {
   }
 };
 
-// Execute the function
 sendEmail();

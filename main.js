@@ -42,9 +42,9 @@ const sendEmailToQueue = async (emailData) => {
 
 app.post("/send/email", async (req, res) => {
   try {
-    const { to, subject, body } = req.body;
+    const { to, from, subject, body } = req.body;
     console.log(req.body);
-    if (!to || !subject || !body) {
+    if (!from || !to || !subject || !body) {
       return res.status(400).json({
         error: "Missing required fields: to, subject, body",
       });
@@ -59,6 +59,7 @@ app.post("/send/email", async (req, res) => {
     const emailData = {
       type: "email",
       to,
+      from,
       subject,
       body,
       timestamp: new Date().toISOString(),
