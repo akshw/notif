@@ -7,6 +7,7 @@ import { sqsClient } from "./sqsClient.js";
 dotenv.config();
 const PORT = process.env.PORT;
 const QUEUE_URL = process.env.QUEUE_URL;
+const API_KEY = process.env.API_KEY;
 
 const app = express();
 app.use(express.json());
@@ -42,8 +43,14 @@ const sendEmailToQueue = async (emailData) => {
 
 app.post("/send/email", async (req, res) => {
   try {
+    const api_key = req.headers.authorization?.replace("Bearer ", "");
+    if (!api_key) {
+      return res.status(400).json({
+        error: "Missing Api Key",
+      });
+    }
     const { to, from, subject, body } = req.body;
-    console.log(req.body);
+
     if (!from || !to || !subject || !body) {
       return res.status(400).json({
         error: "Missing required fields: to, subject, body",
